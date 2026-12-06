@@ -1,19 +1,19 @@
-export default function SeriesCard({
-  title,
-  genre,
-  startYear,
-  creator,
-  ended,
-  nextYear,
-  seasons,
-}) {
+import { useState } from "react";
+import  SeasonList  from "./SeasonList";
+
+const SeriesCard = ({ title, genre, startYear, creator, ended, nextYear, seasons }) => {
+  const [saved, setSaved] = useState(false);
+  const [showSeasons, setShowSeasons] = useState(false);
+
   return (
-    <article className="series-card">
+    <article className={saved ? "series-card series-card--saved" : "series-card"}>
       <div className="series-card__top">
         <h2 className="series-card__title">{title}</h2>
-        <span className={`badge ${ended ? "badge--ended" : "badge--running"}`}>
-          {ended ? "הסתיימה" : "משודרת"}
-        </span>
+        {ended ? (
+          <span className="badge badge--ended">הסתיימה</span>
+        ) : (
+          <span className="badge badge--running">משודרת</span>
+        )}
       </div>
 
       <p className="series-card__meta">
@@ -25,8 +25,22 @@ export default function SeriesCard({
       </p>
 
       {nextYear && (
-        <p className="series-card__next">עונה חדשה ב־{nextYear}</p>
+        <p className="series-card__next">עונה חדשה ב-{nextYear}</p>
       )}
+
+      <div className="series-card__actions">
+        <button className="btn" onClick={() => setSaved(!saved)}>
+          {saved ? "★ שמורה" : "☆ לשמור"}
+        </button>
+
+        <button className="btn" onClick={() => setShowSeasons(!showSeasons)}>
+          {showSeasons ? "הסתר פרקים" : "הצג פרקים"}
+        </button>
+      </div>
+
+      {showSeasons && <SeasonList seasons={seasons} />}
     </article>
   );
-}
+};
+
+export default SeriesCard;

@@ -1,23 +1,22 @@
+import SeriesCard from "./SeriesCard";
 
-import SeriesCard from './SeriesCard'
-
-function SeriesList({series }) {
+const SeriesList = ({ series }) => {
   return (
-    <section className='series-list'>
-        {series.map(show => (
-            <SeriesCard
-            key={show.id}
-            title={show.title}
-            genre={show.genre}
-            startYear={show.startYear}
-            creator={show.creator.name}
-            ended={show.ended}
-            nextYear={show.nextSeason?.year}
-            seasons={show.seasons}
-            />
-        ))}
+    <section className="series-list">
+     {series.map(item => 
+        <SeriesCard
+          key={item.id}
+          title={item.title}
+          genre={item.genre}
+          startYear={item.startYear}
+          creator={item.creator.name}
+          ended={item.ended}
+          nextYear={item.nextSeason?.year}
+          seasons={item.seasons}
+        />
+     )}
     </section>
-  )
-}
+  );
+};
 
-export default SeriesList
+export default SeriesList;
